@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DevTasks</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0d0f13">
+  <link rel="icon" href="assets/icons/devtasks-icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/devtasks.css">
+  <!-- Edit config.js to point at your WordPress site. -->
+  <script src="config.js"></script>
+</head>
+<body>
+<div id="dt-root" class="dt-app dt-app--fullscreen" data-dt-theme="dark" data-dt-size="lg" data-dt-state="loading" data-dt-auth="checking">
+
+  <!-- ============================== Sign-in ============================== -->
+  <section class="dt-auth" id="dt-auth" aria-labelledby="dt-auth-title">
+    <form class="dt-auth__card" id="dt-auth-form" novalidate>
+      <div class="dt-auth__brand">
+        <span class="dt-brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m10 13 1.6 1.6L15 11"/></svg>
+        </span>
+        <span class="dt-brand__name">DevTasks</span>
+      </div>
+      <h1 class="dt-auth__title" id="dt-auth-title">Sign in</h1>
+      <p class="dt-auth__sub">Connect to <strong id="dt-auth-site">your WordPress site</strong> with an Application Password.</p>
+      <div class="dt-auth__checking" id="dt-auth-checking"><span class="dt-spinner" aria-hidden="true"></span><span>Connecting…</span></div>
+      <div class="dt-auth__fields">
+        <label class="dt-field">
+          <span class="dt-field__label">WordPress username</span>
+          <input type="text" name="username" class="dt-input" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        </label>
+        <label class="dt-field">
+          <span class="dt-field__label">Application Password</span>
+          <input type="password" name="app_password" class="dt-input" autocomplete="current-password" spellcheck="false" placeholder="xxxx xxxx xxxx xxxx xxxx xxxx" required>
+        </label>
+        <label class="dt-check-field">
+          <input type="checkbox" name="remember" checked> <span>Keep me signed in on this device</span>
+        </label>
+        <p class="dt-form-error" id="dt-auth-error" role="alert" hidden></p>
+        <button type="submit" class="dt-btn dt-btn--primary dt-auth__submit" id="dt-auth-submit">Sign in</button>
+        <details class="dt-auth__help">
+          <summary>How do I get an Application Password?</summary>
+          <ol>
+            <li>Open <a id="dt-auth-profile-link" href="#" target="_blank" rel="noopener">your WordPress profile</a> (Users → Profile).</li>
+            <li>Scroll to <em>Application Passwords</em>, type a name such as “DevTasks”, click <em>Add New Application Password</em>.</li>
+            <li>Copy the generated password and paste it above. It is not your normal login password, and you can revoke it any time.</li>
+          </ol>
+        </details>
+      </div>
+    </form>
+  </section>
+
+  <div class="dt-shell">
+
+    <!-- ============================== Sidebar ============================== -->
+    <aside class="dt-sidebar" id="dt-sidebar" aria-label="DevTasks navigation">
+      <div class="dt-brand">
+        <span class="dt-brand__logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5"/><path d="m16 7 5 5-5 5"/><path d="m10 13 1.6 1.6L15 11"/></svg>
+        </span>
+        <span class="dt-brand__name">DevTasks</span>
+        <button type="button" class="dt-icon-btn dt-sidebar__close" data-action="close-sidebar" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <nav class="dt-nav" aria-label="Views">
+        <button type="button" class="dt-nav__item is-active" data-view="all" aria-current="page">
+          <svg class="dt-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+          <span class="dt-nav__label">All Tasks</span><span class="dt-nav__count" data-count="all"></span>
+        </button>
+        <button type="button" class="dt-nav__item" data-view="inbox">
+          <svg class="dt-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+          <span class="dt-nav__label">Inbox</span><span class="dt-nav__count" data-count="inbox"></span>
+        </button>
+        <button type="button" class="dt-nav__item" data-view="today">
+          <svg class="dt-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <span class="dt-nav__label">Today</span><span class="dt-nav__count" data-count="today"></span>
+        </button>
+        <button type="button" class="dt-nav__item" data-view="upcoming">
+          <svg class="dt-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span class="dt-nav__label">Upcoming</span><span class="dt-nav__count" data-count="upcoming"></span>
+        </button>
+        <button type="button" class="dt-nav__item" data-view="overdue">
+          <svg class="dt-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+          <span class="dt-nav__label">Overdue</span><span class="dt-nav__count dt-nav__count--alert" data-count="overdue"></span>
+        </button>
+        <button type="button" class="dt-nav__item" data-view="nodate">
+          <svg class="dt-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M4.93 4.93l14.14 14.14"/></svg>
+          <span class="dt-nav__label">No Date</span><span class="dt-nav__count" data-count="nodate"></span>
+        </button>
+        <button type="button" class="dt-nav__item" data-view="favorites">
+          <svg class="dt-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span class="dt-nav__label">Favorites</span><span class="dt-nav__count" data-count="favorites"></span>
+        </button>
+        <button type="button" class="dt-nav__item" data-view="completed">
+          <svg class="dt-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+          <span class="dt-nav__label">Completed</span><span class="dt-nav__count" data-count="completed"></span>
+        </button>
+      </nav>
+
+      <div class="dt-nav-section">
+        <div class="dt-nav-section__heading">
+          <span>Categories</span>
+          <button type="button" class="dt-icon-btn dt-icon-btn--xs" data-action="manage-categories" aria-label="Edit categories" title="Edit categories">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+          </button>
+        </div>
+        <div class="dt-nav" id="dt-category-nav" aria-label="Categories"></div>
+      </div>
+
+      <div class="dt-sidebar__footer">
+        <button type="button" class="dt-nav__item" data-action="open-settings">
+          <svg class="dt-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+          <span class="dt-nav__label">Settings &amp; reminders</span>
+        </button>
+        <button type="button" class="dt-nav__item" data-action="sign-out">
+          <svg class="dt-nav__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+          <span class="dt-nav__label">Sign out</span>
+        </button>
+        <p class="dt-kbd-hint"><kbd>N</kbd> new <span aria-hidden="true">·</span> <kbd>/</kbd> search <span aria-hidden="true">·</span> <kbd>Esc</kbd> close</p>
+      </div>
+    </aside>
+    <div class="dt-scrim" data-action="close-sidebar" hidden></div>
+
+    <!-- ============================== Main ============================== -->
+    <main class="dt-main" id="dt-main">
+      <header class="dt-header">
+        <button type="button" class="dt-icon-btn dt-menu-toggle" data-action="open-sidebar" aria-label="Open navigation" aria-controls="dt-sidebar">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="dt-header__titles">
+          <p class="dt-header__date" id="dt-date"></p>
+          <h1 class="dt-header__greeting" id="dt-greeting">Welcome back</h1>
+        </div>
+        <div class="dt-header__actions">
+          <button type="button" class="dt-reminder-pill" id="dt-next-reminder" hidden></button>
+          <div class="dt-search" id="dt-search-wrap">
+            <svg class="dt-search__icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+            <input type="search" id="dt-search" class="dt-search__input" placeholder="Search tasks and notes" aria-label="Search tasks and notes" autocomplete="off" spellcheck="false">
+            <kbd class="dt-search__kbd" aria-hidden="true">/</kbd>
+          </div>
+          <button type="button" class="dt-icon-btn dt-search-toggle" data-action="toggle-search" aria-label="Search" aria-controls="dt-search-wrap">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/></svg>
+          </button>
+          <button type="button" class="dt-icon-btn" data-action="toggle-theme" aria-label="Toggle light/dark theme" title="Toggle theme">
+            <svg class="dt-theme-icon dt-theme-icon--moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="dt-theme-icon dt-theme-icon--sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          </button>
+          <button type="button" class="dt-btn dt-btn--primary dt-new-btn" data-action="new-task">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            <span>New task</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Summary cards -->
+      <section class="dt-stats" aria-label="Summary">
+        <button type="button" class="dt-stat dt-stat--today" data-view="today">
+          <span class="dt-stat__label">Due today</span>
+          <span class="dt-stat__value" data-stat="today">–</span>
+        </button>
+        <button type="button" class="dt-stat dt-stat--upcoming" data-view="upcoming">
+          <span class="dt-stat__label">Upcoming</span>
+          <span class="dt-stat__value" data-stat="upcoming">–</span>
+        </button>
+        <button type="button" class="dt-stat dt-stat--overdue" data-view="overdue">
+          <span class="dt-stat__label">Overdue</span>
+          <span class="dt-stat__value" data-stat="overdue">–</span>
+        </button>
+        <button type="button" class="dt-stat dt-stat--completed" data-view="completed">
+          <span class="dt-stat__label">Completed</span>
+          <span class="dt-stat__value" data-stat="completed">–</span>
+        </button>
+      </section>
+
+      <!-- Quick add -->
+      <form class="dt-quickadd" id="dt-quickadd" autocomplete="off" novalidate>
+        <div class="dt-quickadd__row">
+          <svg class="dt-quickadd__icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <input id="dt-quickadd-input" class="dt-quickadd__input" type="text" maxlength="500" placeholder="What do you need to remember?" aria-label="Quick add a task" enterkeyhint="done">
+          <button type="button" class="dt-quickadd__toggle" data-action="toggle-quick-extras" aria-expanded="false" aria-controls="dt-quickadd-extras" title="Add a date, category or priority">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg>
+            <span>Details</span>
+          </button>
+          <button type="submit" class="dt-btn dt-btn--primary dt-btn--sm dt-quickadd__submit">Add</button>
+        </div>
+        <div class="dt-quickadd__extras" id="dt-quickadd-extras" hidden>
+          <label class="dt-mini-field"><span>Date</span><input type="date" class="dt-input dt-input--sm" name="due_date"></label>
+          <label class="dt-mini-field"><span>Time</span><input type="time" class="dt-input dt-input--sm" name="due_time"></label>
+          <label class="dt-mini-field"><span>Category</span><select class="dt-input dt-input--sm dt-select" name="category" data-category-select></select></label>
+          <label class="dt-mini-field"><span>Priority</span>
+            <select class="dt-input dt-input--sm dt-select" name="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label class="dt-check-field"><input type="checkbox" name="is_favorite"> <span>Favorite</span></label>
+        </div>
+      </form>
+
+      <!-- Toolbar -->
+      <div class="dt-toolbar">
+        <div class="dt-toolbar__title">
+          <h2 id="dt-view-title">All Tasks</h2>
+          <span class="dt-toolbar__count" id="dt-view-count"></span>
+        </div>
+        <div class="dt-toolbar__filters">
+          <div class="dt-segment" role="group" aria-label="Filter by priority">
+            <button type="button" class="dt-segment__btn is-active" data-priority="" aria-pressed="true">All</button>
+            <button type="button" class="dt-segment__btn" data-priority="high" aria-pressed="false">High</button>
+            <button type="button" class="dt-segment__btn" data-priority="medium" aria-pressed="false">Med</button>
+            <button type="button" class="dt-segment__btn" data-priority="low" aria-pressed="false">Low</button>
+          </div>
+          <select id="dt-filter-category" class="dt-input dt-input--sm dt-select" aria-label="Filter by category"></select>
+          <button type="button" class="dt-btn dt-btn--ghost dt-btn--sm" id="dt-sort-toggle" data-action="toggle-sort" title="Switch between smart sorting and your own drag-and-drop order">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></svg>
+            <span id="dt-sort-label">Smart sort</span>
+          </button>
+        </div>
+      </div>
+      <div class="dt-active-filters" id="dt-active-filters" hidden></div>
+
+      <!-- Task list -->
+      <section class="dt-list-wrap" aria-label="Tasks">
+        <div class="dt-loading" id="dt-loading" role="status">
+          <span class="dt-spinner" aria-hidden="true"></span><span>Loading your tasks…</span>
+        </div>
+        <div class="dt-error-state" id="dt-error" hidden role="alert">
+          <p class="dt-error-state__title">Couldn't load your tasks</p>
+          <p class="dt-error-state__text" id="dt-error-text"></p>
+          <button type="button" class="dt-btn dt-btn--ghost dt-btn--sm" data-action="retry-load">Try again</button>
+        </div>
+        <ul class="dt-list" id="dt-list"></ul>
+        <div class="dt-empty" id="dt-empty" hidden>
+          <div class="dt-empty__art" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="M22 4 12 14.01l-3-3"/></svg>
+          </div>
+          <p class="dt-empty__title" id="dt-empty-title"></p>
+          <p class="dt-empty__text" id="dt-empty-text"></p>
+          <button type="button" class="dt-btn dt-btn--ghost dt-btn--sm" id="dt-empty-action" hidden></button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button type="button" class="dt-fab" data-action="new-task" aria-label="New task">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+  </button>
+
+  <!-- ============================== Task modal ============================== -->
+  <div class="dt-modal" id="dt-task-modal" hidden>
+    <div class="dt-modal__backdrop" data-action="close-modal"></div>
+    <form class="dt-modal__panel" id="dt-task-form" role="dialog" aria-modal="true" aria-labelledby="dt-task-modal-title" novalidate>
+      <header class="dt-modal__header">
+        <h2 class="dt-modal__title" id="dt-task-modal-title">New task</h2>
+        <button type="button" class="dt-icon-btn" data-action="close-modal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <div class="dt-modal__body">
+        <label class="dt-field">
+          <span class="dt-field__label">Title</span>
+          <input type="text" name="title" class="dt-input" maxlength="500" required placeholder="e.g. Fix header overflow on Safari">
+        </label>
+        <label class="dt-field">
+          <span class="dt-field__label">Notes</span>
+          <textarea name="notes" class="dt-input dt-textarea" rows="4" maxlength="20000" placeholder="Links, snippets, context…"></textarea>
+        </label>
+        <div class="dt-field-row">
+          <label class="dt-field">
+            <span class="dt-field__label">Due date <em>optional</em></span>
+            <input type="date" name="due_date" class="dt-input">
+          </label>
+          <label class="dt-field">
+            <span class="dt-field__label">Time <em>optional</em></span>
+            <input type="time" name="due_time" class="dt-input">
+          </label>
+        </div>
+        <div class="dt-chip-row" role="group" aria-label="Quick dates">
+          <button type="button" class="dt-chip-btn" data-quick-date="today">Today</button>
+          <button type="button" class="dt-chip-btn" data-quick-date="tomorrow">Tomorrow</button>
+          <button type="button" class="dt-chip-btn" data-quick-date="next_week">Next week</button>
+          <button type="button" class="dt-chip-btn dt-chip-btn--muted" data-quick-date="clear">No date</button>
+        </div>
+        <div class="dt-field-row">
+          <label class="dt-field">
+            <span class="dt-field__label">Category</span>
+            <select name="category" class="dt-input dt-select" data-category-select></select>
+          </label>
+          <label class="dt-field">
+            <span class="dt-field__label">Repeat</span>
+            <select name="recurrence" class="dt-input dt-select">
+              <option value="">Doesn't repeat</option>
+              <option value="daily">Daily</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+            </select>
+          </label>
+        </div>
+        <fieldset class="dt-field dt-fieldset">
+          <legend class="dt-field__label">Priority</legend>
+          <div class="dt-segment dt-segment--full">
+            <label class="dt-segment__opt"><input type="radio" name="priority" value="low"><span>Low</span></label>
+            <label class="dt-segment__opt"><input type="radio" name="priority" value="medium" checked><span>Medium</span></label>
+            <label class="dt-segment__opt"><input type="radio" name="priority" value="high"><span>High</span></label>
+          </div>
+        </fieldset>
+        <label class="dt-switch">
+          <input type="checkbox" name="is_favorite">
+          <span class="dt-switch__track" aria-hidden="true"></span>
+          <span class="dt-switch__label">Favorite</span>
+        </label>
+        <p class="dt-form-error" id="dt-task-form-error" role="alert" hidden></p>
+        <p class="dt-modal__meta" id="dt-task-meta"></p>
+      </div>
+      <footer class="dt-modal__footer">
+        <button type="button" class="dt-btn dt-btn--danger-ghost" data-action="delete-from-modal" hidden>Delete</button>
+        <button type="button" class="dt-btn dt-btn--ghost" data-action="restore-from-modal" hidden>Restore</button>
+        <span class="dt-spacer"></span>
+        <button type="button" class="dt-btn dt-btn--ghost" data-action="close-modal">Cancel</button>
+        <button type="submit" class="dt-btn dt-btn--primary" id="dt-task-save">Save task</button>
+      </footer>
+    </form>
+  </div>
+
+  <!-- ============================== Confirm modal ============================== -->
+  <div class="dt-modal dt-modal--small" id="dt-confirm-modal" hidden>
+    <div class="dt-modal__backdrop" data-action="close-modal"></div>
+    <div class="dt-modal__panel" role="alertdialog" aria-modal="true" aria-labelledby="dt-confirm-title" aria-describedby="dt-confirm-text">
+      <div class="dt-modal__body">
+        <h2 class="dt-modal__title" id="dt-confirm-title">Are you sure?</h2>
+        <p class="dt-confirm__text" id="dt-confirm-text"></p>
+      </div>
+      <footer class="dt-modal__footer">
+        <span class="dt-spacer"></span>
+        <button type="button" class="dt-btn dt-btn--ghost" data-action="close-modal">Cancel</button>
+        <button type="button" class="dt-btn dt-btn--danger" id="dt-confirm-ok">Delete</button>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ============================== Settings modal ============================== -->
+  <div class="dt-modal dt-modal--wide" id="dt-settings-modal" hidden>
+    <div class="dt-modal__backdrop" data-action="close-modal"></div>
+    <div class="dt-modal__panel" role="dialog" aria-modal="true" aria-labelledby="dt-settings-title">
+      <header class="dt-modal__header">
+        <h2 class="dt-modal__title" id="dt-settings-title">Settings</h2>
+        <button type="button" class="dt-icon-btn" data-action="close-modal" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </header>
+      <div class="dt-modal__body dt-settings">
+
+        <section class="dt-settings__section">
+          <h3 class="dt-settings__heading">Account</h3>
+          <div class="dt-setting">
+            <span class="dt-setting__text"><strong id="dt-account-name">Signed in</strong><span id="dt-account-site"></span></span>
+            <button type="button" class="dt-btn dt-btn--ghost dt-btn--sm" data-action="sign-out">Sign out</button>
+          </div>
+        </section>
+
+        <section class="dt-settings__section">
+          <h3 class="dt-settings__heading">Appearance</h3>
+          <div class="dt-setting">
+            <div class="dt-setting__text"><strong>Theme</strong><span>Saved in this browser.</span></div>
+            <div class="dt-segment" role="group" aria-label="Theme">
+              <button type="button" class="dt-segment__btn" data-theme-choice="dark">Dark</button>
+              <button type="button" class="dt-segment__btn" data-theme-choice="light">Light</button>
+              <button type="button" class="dt-segment__btn" data-theme-choice="system">System</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="dt-settings__section">
+          <h3 class="dt-settings__heading">Reminders in this browser</h3>
+          <p class="dt-settings__note">These work while the dashboard is open in a tab, including a background tab. They cannot fire when the browser is closed. Use e-mail reminders below for that.</p>
+          <label class="dt-setting dt-setting--toggle">
+            <span class="dt-setting__text"><strong>In-app reminders</strong><span>Show a reminder card inside the dashboard.</span></span>
+            <span class="dt-switch"><input type="checkbox" id="dt-set-inapp"><span class="dt-switch__track" aria-hidden="true"></span></span>
+          </label>
+          <label class="dt-setting dt-setting--toggle">
+            <span class="dt-setting__text"><strong>Browser notifications</strong><span id="dt-notif-status">System notifications when this tab isn't focused.</span></span>
+            <span class="dt-switch"><input type="checkbox" id="dt-set-browser"><span class="dt-switch__track" aria-hidden="true"></span></span>
+          </label>
+          <div class="dt-setting">
+            <span class="dt-setting__text"><strong>Remind me</strong><span>For tasks with a due time.</span></span>
+            <select class="dt-input dt-input--sm dt-select" id="dt-set-lead">
+              <option value="0">At the due time</option>
+              <option value="5">5 minutes before</option>
+              <option value="10">10 minutes before</option>
+              <option value="15">15 minutes before</option>
+              <option value="30">30 minutes before</option>
+              <option value="60">1 hour before</option>
+            </select>
+          </div>
+          <div class="dt-setting">
+            <span class="dt-setting__text"><strong>Date-only tasks</strong><span>Remind at this time on the due day. Leave empty to turn off.</span></span>
+            <input type="time" class="dt-input dt-input--sm" id="dt-set-dateonly">
+          </div>
+          <div class="dt-setting">
+            <span class="dt-setting__text"><strong>Test</strong><span>Check that reminders reach you.</span></span>
+            <button type="button" class="dt-btn dt-btn--ghost dt-btn--sm" data-action="test-notification">Send test reminder</button>
+          </div>
+        </section>
+
+        <section class="dt-settings__section">
+          <h3 class="dt-settings__heading">E-mail reminders (WP-Cron)</h3>
+          <p class="dt-settings__note" id="dt-email-note">Sent by your WordPress site, so they arrive even when the browser is closed. Only tasks with a due time are e-mailed.</p>
+          <label class="dt-setting dt-setting--toggle">
+            <span class="dt-setting__text"><strong>E-mail me reminders</strong><span id="dt-email-address">Uses your WordPress account e-mail.</span></span>
+            <span class="dt-switch"><input type="checkbox" id="dt-set-email"><span class="dt-switch__track" aria-hidden="true"></span></span>
+          </label>
+          <div class="dt-setting">
+            <span class="dt-setting__text"><strong>E-mail lead time</strong><span>How early to send it.</span></span>
+            <select class="dt-input dt-input--sm dt-select" id="dt-set-email-lead">
+              <option value="0">At the due time</option>
+              <option value="5">5 minutes before</option>
+              <option value="10">10 minutes before</option>
+              <option value="15">15 minutes before</option>
+              <option value="30">30 minutes before</option>
+              <option value="60">1 hour before</option>
+              <option value="120">2 hours before</option>
+            </select>
+          </div>
+        </section>
+
+        <section class="dt-settings__section">
+          <h3 class="dt-settings__heading">Categories</h3>
+          <p class="dt-settings__note">Deleting a category keeps its tasks; they become uncategorized.</p>
+          <ul class="dt-cat-editor" id="dt-cat-editor"></ul>
+          <div class="dt-cat-editor__actions">
+            <button type="button" class="dt-btn dt-btn--ghost dt-btn--sm" data-action="add-category">Add category</button>
+            <span class="dt-spacer"></span>
+            <button type="button" class="dt-btn dt-btn--primary dt-btn--sm" data-action="save-categories">Save categories</button>
+          </div>
+        </section>
+
+        <section class="dt-settings__section">
+          <h3 class="dt-settings__heading">Keyboard shortcuts</h3>
+          <dl class="dt-shortcuts">
+            <div><dt><kbd>N</kbd></dt><dd>New task (focus quick add)</dd></div>
+            <div><dt><kbd>Shift</kbd> + <kbd>N</kbd></dt><dd>New task with details</dd></div>
+            <div><dt><kbd>/</kbd></dt><dd>Search</dd></div>
+            <div><dt><kbd>Enter</kbd></dt><dd>Save (quick add or task form)</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Close modal, menu or search</dd></div>
+          </dl>
+        </section>
+        <p class="dt-settings__about" id="dt-about"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dt-menu" id="dt-menu" role="menu" hidden></div>
+  <div class="dt-reminders" id="dt-reminders" aria-live="assertive"></div>
+  <div class="dt-toasts" id="dt-toasts" aria-live="polite"></div>
+</div>
+<script src="js/devtasks.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+# Render Blueprint: deploys the DevTasks frontend as a static site.
+# Render → New → Blueprint → pick this repo. (Or create a Static Site by hand
+# with the same build command and publish directory.)
+services:
+  - type: web
+    name: devtasks
+    runtime: static
+    # Copy the shared icons into the published folder.
+    buildCommand: mkdir -p frontend/assets && cp -r assets/icons frontend/assets/
+    staticPublishPath: ./frontend
+    pullRequestPreviewsEnabled: false
+    headers:
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: camera=(), microphone=(), geolocation=()
+      - path: /config.js
+        name: Cache-Control
+        value: no-cache
+      - path: /index.html
+        name: Cache-Control
+        value: no-cache
